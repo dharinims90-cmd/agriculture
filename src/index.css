@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+  body {
+    background-color: #F7FAF7;
+    color: #1e293b;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#16834A] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#105C36] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#16834A]/40 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#16834A]/25 bg-white px-5 py-2.5 text-sm font-semibold text-[#105C36] transition-all duration-200 hover:border-[#16834A] hover:bg-[#F2FAF4] focus:outline-none focus:ring-2 focus:ring-[#16834A]/30 disabled:opacity-60;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-700 disabled:opacity-60;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200/70 bg-white shadow-soft transition-all duration-200;
+  }
+  .card-hover {
+    @apply card hover:-translate-y-0.5 hover:border-[#16834A]/30 hover:shadow-card;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 transition focus:border-[#16834A] focus:outline-none focus:ring-2 focus:ring-[#16834A]/20;
+  }
+  .label-field {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #b8d3c1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #16834A;
+}
+
+/* Ensure Leaflet map containers render crisply */
+.leaflet-container {
+  z-index: 1;
+  font-family: inherit;
+}
